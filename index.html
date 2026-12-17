@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bnelford on GitHub | Beau Nelford</title>
+  <meta name="description" content="A navigator for Beau Nelford's public projects on GitHub: live apps on GitHub Pages and the source behind them.">
+  <link rel="canonical" href="https://bnelford.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bnelford.github.io/">
+  <meta property="og:title" content="bnelford on GitHub">
+  <meta property="og:description" content="Live apps on GitHub Pages and the source behind them.">
+  <meta property="og:image" content="https://bnelford.github.io/img/scripture-compare.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d8a7f'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'%3EbN%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      color-scheme: light;
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --surface-2: #f4f4f2;
+      --text: #0f172a;
+      --muted: #526070;
+      --primary: #0d8a7f;
+      --primary-dark: #0f6b63;
+      --primary-soft: rgba(13, 138, 127, 0.09);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -8px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 24px 48px -16px rgba(15, 23, 42, 0.2);
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #0a0e13;
+        --surface: #11171e;
+        --surface-2: #161e27;
+        --text: #e7edf3;
+        --muted: #98a6b5;
+        --primary: #2dd4bf;
+        --primary-dark: #5eead4;
+        --primary-soft: rgba(45, 212, 191, 0.1);
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+        --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.6);
+      }
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { color: var(--primary-dark); }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+    h1, h2, h3 { letter-spacing: -0.025em; text-wrap: balance; }
+    p { text-wrap: pretty; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+
+    header {
+      padding: 4.5rem 0 2.5rem;
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 22px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin: 0.5rem 0 0.75rem; }
+    .lede { color: var(--muted); font-size: 1.1rem; max-width: 44rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.55rem 1rem; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--text); font-weight: 600; font-size: 0.92rem;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    @media (prefers-color-scheme: dark) { .btn.primary { color: #0a0e13; } }
+    .btn.primary:hover { background: var(--primary-dark); color: #fff; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between;
+      margin: 2.5rem 0 1.5rem;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      font: inherit; font-size: 0.85rem; font-weight: 500;
+      padding: 0.35rem 0.85rem; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted);
+    }
+    .chip[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .search {
+      font: inherit; font-size: 0.92rem; width: min(100%, 18rem);
+      padding: 0.5rem 0.9rem; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    }
+
+    h2 { font-size: 1.4rem; margin: 0 0 0.35rem; }
+    .section-intro { color: var(--muted); margin-bottom: 1.25rem; }
+    section { margin-bottom: 3.5rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+    .card {
+      display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
+    .thumb {
+      display: block; aspect-ratio: 16 / 10; overflow: hidden;
+      background: var(--surface-2); border-bottom: 1px solid var(--border);
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+    .thumb.text {
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.25rem;
+      background: linear-gradient(135deg, var(--primary-soft), transparent 70%), var(--surface-2);
+    }
+    .thumb.text span { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+    .thumb.text strong { font-size: 1.3rem; color: var(--text); letter-spacing: -0.02em; }
+    .body { padding: 1.1rem 1.25rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+    .card h3 { font-size: 1.1rem; }
+    .card p { color: var(--muted); font-size: 0.93rem; flex: 1; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tag {
+      font-family: var(--mono); font-size: 0.7rem; padding: 0.15rem 0.5rem;
+      border-radius: 6px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+    }
+    .actions { display: flex; gap: 1rem; font-weight: 600; font-size: 0.9rem; margin-top: 0.25rem; }
+
+    .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.75rem; }
+    .row {
+      display: block; padding: 0.9rem 1.1rem; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    .row:hover { border-color: var(--primary); color: var(--text); }
+    .row strong { display: block; font-size: 0.98rem; }
+    .row span { color: var(--muted); font-size: 0.88rem; }
+
+    .empty { color: var(--muted); display: none; padding: 1rem 0; }
+    [hidden] { display: none !important; }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.88rem; }
+
+    @media (max-width: 560px) {
+      header { padding-top: 3rem; }
+      .grid, .list { grid-template-columns: 1fr; }
+      .search { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { .card, .card:hover { transition: none; transform: none; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="kicker">github.com/bnelford</span>
+    <h1>Beau Nelford's projects</h1>
+    <p class="lede">Small, practical tools I build for my family, my faith, conferences, and the house. Each live app below runs on GitHub Pages straight from its repository.</p>
+    <div class="links">
+      <a class="btn primary" href="https://beaunelford.org/">beaunelford.org</a>
+      <a class="btn" href="https://github.com/bnelford">GitHub profile</a>
+      <a class="btn" href="https://beaunelford.org/tools/">All projects, including FOCUS tools</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <div class="chips" role="group" aria-label="Filter by category">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="family" aria-pressed="false">Family</button>
+      <button class="chip" type="button" data-filter="scripture" aria-pressed="false">Scripture</button>
+      <button class="chip" type="button" data-filter="home" aria-pressed="false">Home &amp; hardware</button>
+      <button class="chip" type="button" data-filter="events" aria-pressed="false">Events</button>
+      <button class="chip" type="button" data-filter="devops" aria-pressed="false">DevOps</button>
+    </div>
+    <input class="search" type="search" placeholder="Filter projects" aria-label="Filter projects">
+  </div>
+
+  <section id="live">
+    <h2>Live apps</h2>
+    <p class="section-intro">Open them in the browser. Nothing to install; the ones that save data keep it in your browser.</p>
+    <div class="grid" id="live-grid">
+
+      <article class="card" data-tags="scripture" data-repo="scripture-compare">
+        <a class="thumb" href="https://bnelford.github.io/scripture-compare/"><img src="img/scripture-compare.jpg" alt="Scripture Compare word diff of 3 Nephi 13 and Matthew 6" loading="lazy"></a>
+        <div class="body">
+          <h3>Scripture Compare</h3>
+          <p>Side-by-side, word-level diffs of a Book of Mormon passage against the Bible passage it quotes, or of one passage across two Bible translations.</p>
+          <div class="meta"><span class="tag">React</span><span class="tag">Vite</span></div>
+          <div class="actions"><a href="https://bnelford.github.io/scripture-compare/">Open app</a><a href="https://github.com/bnelford/scripture-compare">Source</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="scripture" data-repo="book-of-mormon-knowledge-graph">
+        <a class="thumb" href="https://bnelford.github.io/book-of-mormon-knowledge-graph/"><img src="img/book-of-mormon-knowledge-graph.jpg" alt="Book of Mormon knowledge graph" loading="lazy"></a>
+        <div class="body">
+          <h3>Book of Mormon Knowledge Graph</h3>
+          <p>Interactive network of the people, places, groups, and events in the Book of Mormon, with relationship filters, search, and a scripture reference behind every connection.</p>
+          <div class="meta"><span class="tag">HTML</span><span class="tag">Graph</span></div>
+          <div class="actions"><a href="https://bnelford.github.io/book-of-mormon-knowledge-graph/">Open app</a><a href="https://github.com/bnelford/book-of-mormon-knowledge-graph">Source</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="family" data-repo="home-scouting">
+        <a class="thumb" href="https://bnelford.github.io/home-scouting/"><img src="img/home-scouting.jpg" alt="Home Scouting Tracker overview" loading="lazy"></a>
+        <div class="body">
+          <h3>Home Scouting Tracker</h3>
+          <p>A free, offline, single-file tracker for dads leading their boys through a Cub Scout to Eagle Scout equivalent path at home.</p>
+          <div class="meta"><span class="tag">Single HTML file</span><span class="tag">Offline</span></div>
+          <div class="actions"><a href="https://bnelford.github.io/home-scouting/">Open app</a><a href="https://github.com/bnelford/home-scouting">Source</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="family" data-repo="chore-chart">
+        <a class="thumb" href="https://bnelford.github.io/chore-chart/"><img src="img/chore-chart.jpg" alt="Chore chart demo calendar" loading="lazy"></a>
+        <div class="body">
+          <h3>Family Chore Chart</h3>
+          <p>A monthly chore rotation with weekend alternates, calendar and table views, stats, and print or PDF export. The demo saves in your browser; self-host it to share one chart.</p>
+          <div class="meta"><span class="tag">Node</span><span class="tag">Docker</span></div>
+          <div class="actions"><a href="https://bnelford.github.io/chore-chart/">Open demo</a><a href="https://github.com/bnelford/chore-chart">Source</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="home" data-repo="plant-monitoring">
+        <a class="thumb" href="https://bnelford.github.io/plant-monitoring/"><img src="img/plant-monitoring.jpg" alt="Plant Monitor Admin demo" loading="lazy"></a>
+        <div class="body">
+          <h3>Plant Monitoring</h3>
+          <p>An ESP8266 soil-moisture monitor and automatic waterer with Prometheus metrics, OTA updates, a Docker admin UI, and an iOS app. The demo runs the admin UI against simulated controllers.</p>
+          <div class="meta"><span class="tag">ESP8266</span><span class="tag">C++</span><span class="tag">SwiftUI</span></div>
+          <div class="actions"><a href="https://bnelford.github.io/plant-monitoring/">Open demo</a><a href="https://github.com/bnelford/plant-monitoring">Source</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="events" data-repo="roomhop">
+        <a class="thumb" href="https://bnelford.github.io/roomhop/"><img src="img/roomhop.jpg" alt="RoomHop conference timeline" loading="lazy"></a>
+        <div class="body">
+          <h3>RoomHop</h3>
+          <p>A live conference timeline for your phone: what's on now and next, and whether you'll make the walk to your next session. Reads Sched, pretalx, Sessionize, and .ics exports.</p>
+          <div class="meta"><span class="tag">JavaScript</span><span class="tag">No backend</span></div>
+          <div class="actions"><a href="https://bnelford.github.io/roomhop/">Open app</a><a href="https://github.com/bnelford/roomhop">Source</a></div>
+        </div>
+      </article>
+
+    </div>
+    <p class="empty" id="live-empty">No live apps match that filter.</p>
+  </section>
+
+  <section id="more">
+    <h2>More on GitHub</h2>
+    <p class="section-intro">Source-only projects and older work.</p>
+    <div class="list" id="more-list">
+      <a class="row" data-tags="devops" data-repo="cost-of-resilience-calculator" href="https://beaunelford.org/tools/cost-of-resilience.html"><strong>Cost of Resilience Calculator</strong><span>Model uptime targets, downtime cost, and spend trade-offs. Runs on beaunelford.org.</span></a>
+      <a class="row" data-tags="devops" data-repo="distributedsystemsSLOcalc" href="https://github.com/bnelford/distributedsystemsSLOcalc"><strong>distributedsystemsSLOcalc</strong><span>The math of dependent and redundant components, made intuitive.</span></a>
+      <a class="row" data-tags="home devops" data-repo="homeassistantcontinousdelivery" href="https://github.com/bnelford/homeassistantcontinousdelivery"><strong>Home Assistant Continuous Delivery</strong><span>Deploy Home Assistant config to a Raspberry Pi through a Dockerized Jenkins pipeline.</span></a>
+      <a class="row" data-tags="devops" data-repo="python-clean-aws-account-lambda" href="https://github.com/bnelford/python-clean-aws-account-lambda"><strong>python-clean-aws-account-lambda</strong><span>Scheduled Lambdas that wipe a sandbox AWS account to keep research and training costs down.</span></a>
+      <a class="row" data-tags="devops" data-repo="dockerPythonRmq" href="https://github.com/bnelford/dockerPythonRmq"><strong>dockerPythonRmq</strong><span>Scale RabbitMQ readers and writers with docker-compose.</span></a>
+    </div>
+    <p class="empty" id="more-empty">Nothing here matches that filter.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Beau Nelford &middot; <a href="https://beaunelford.org/">beaunelford.org</a> &middot; <a href="https://github.com/bnelford">github.com/bnelford</a></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const grid = document.getElementById('live-grid');
+  const search = document.querySelector('.search');
+  const chips = [...document.querySelectorAll('.chip')];
+  let filter = 'all';
+
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    for (const [container, empty] of [[grid, 'live-empty'], [document.getElementById('more-list'), 'more-empty']]) {
+      let shown = 0;
+      for (const item of container.children) {
+        const tags = (item.dataset.tags || '').split(' ');
+        const match = (filter === 'all' || tags.includes(filter)) && (!q || item.textContent.toLowerCase().includes(q));
+        item.hidden = !match;
+        if (match) shown++;
+      }
+      document.getElementById(empty).style.display = shown ? 'none' : 'block';
+    }
+  }
+
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    filter = chip.dataset.filter;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    apply();
+  }));
+  search.addEventListener('input', apply);
+
+  // Pick up any Pages site published after this page was written. The curated cards stay
+  // as they are; failures (offline, rate limit) leave the page exactly as written.
+  const known = new Set([...document.querySelectorAll('[data-repo]')].map((el) => el.dataset.repo));
+  known.add('bnelford.github.io');
+  fetch('https://api.github.com/users/bnelford/repos?per_page=100&type=owner&sort=pushed')
+    .then((r) => (r.ok ? r.json() : []))
+    .then((repos) => {
+      for (const repo of repos) {
+        if (repo.fork || repo.archived || !repo.has_pages || known.has(repo.name)) continue;
+        const url = repo.homepage || `https://bnelford.github.io/${repo.name}/`;
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.dataset.tags = '';
+        card.dataset.repo = repo.name;
+        const thumb = document.createElement('a');
+        thumb.className = 'thumb text';
+        thumb.href = url;
+        thumb.innerHTML = '<span>bnelford.github.io</span><strong></strong>';
+        thumb.querySelector('strong').textContent = repo.name;
+        const body = document.createElement('div');
+        body.className = 'body';
+        const h3 = document.createElement('h3');
+        h3.textContent = repo.name;
+        const p = document.createElement('p');
+        p.textContent = repo.description || 'New on GitHub Pages.';
+        const actions = document.createElement('div');
+        actions.className = 'actions';
+        actions.innerHTML = '<a>Open app</a><a>Source</a>';
+        actions.children[0].href = url;
+        actions.children[1].href = repo.html_url;
+        body.append(h3, p, actions);
+        card.append(thumb, body);
+        grid.append(card);
+      }
+      apply();
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>
